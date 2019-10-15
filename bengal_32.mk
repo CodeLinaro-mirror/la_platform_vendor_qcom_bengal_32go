@@ -37,7 +37,7 @@ TARGET_DISABLE_PERF_OPTIMIATIONS := false
 
 TARGET_ENABLE_QC_AV_ENHANCEMENTS := true
 
-$(call inherit-product, device/qcom/qssi/common64.mk)
+$(call inherit-product, device/qcom/qssi_32/common.mk)
 # Temporary bring-up config <--
 
 $(call inherit-product, frameworks/native/build/phone-xhdpi-2048-dalvik-heap.mk)
@@ -53,10 +53,10 @@ PRODUCT_PROPERTY_OVERRIDES  += \
      dalvik.vm.heapminfree=512k \
      dalvik.vm.heapmaxfree=8m
 # Target naming
-PRODUCT_NAME := bengal
-PRODUCT_DEVICE := bengal
+PRODUCT_NAME := bengal_32
+PRODUCT_DEVICE := bengal_32
 PRODUCT_BRAND := qti
-PRODUCT_MODEL := Bengal for arm64
+PRODUCT_MODEL := Bengal for arm
 
 
 TARGET_USES_AOSP := true
@@ -160,31 +160,10 @@ PRODUCT_HOST_PACKAGES += \
 # Boot control HAL test app
 PRODUCT_PACKAGES_DEBUG += bootctl
 endif
-DEVICE_FRAMEWORK_MANIFEST_FILE := device/qcom/bengal/framework_manifest.xml
+DEVICE_FRAMEWORK_MANIFEST_FILE := device/qcom/bengal_32/framework_manifest.xml
 
-DEVICE_MANIFEST_FILE := device/qcom/bengal/manifest.xml
+DEVICE_MANIFEST_FILE := device/qcom/bengal_32/manifest.xml
 DEVICE_MATRIX_FILE   := device/qcom/common/compatibility_matrix.xml
-
-#Audio DLKM
-AUDIO_DLKM := audio_apr.ko
-AUDIO_DLKM += audio_q6_pdr.ko
-AUDIO_DLKM += audio_q6_notifier.ko
-AUDIO_DLKM += audio_adsp_loader.ko
-AUDIO_DLKM += audio_q6.ko
-AUDIO_DLKM += audio_usf.ko
-AUDIO_DLKM += audio_pinctrl_lpi.ko
-AUDIO_DLKM += audio_swr.ko
-AUDIO_DLKM += audio_wcd_core.ko
-AUDIO_DLKM += audio_swr_ctrl.ko
-AUDIO_DLKM += audio_platform.ko
-AUDIO_DLKM += audio_stub.ko
-AUDIO_DLKM += audio_wcd9xxx.ko
-AUDIO_DLKM += audio_mbhc.ko
-AUDIO_DLKM += audio_native.ko
-AUDIO_DLKM += audio_bolero_cdc.ko
-AUDIO_DLKM += audio_va_macro.ko
-AUDIO_DLKM += audio_rx_macro.ko
-AUDIO_DLKM += audio_tx_macro.ko
 
 # Kernel modules install path
 KERNEL_MODULES_INSTALL := dlkm
@@ -199,7 +178,7 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.opengles.aep.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.opengles.aep.xml
 
 # Powerhint configuration file
-PRODUCT_COPY_FILES += device/qcom/bengal/powerhint.xml:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint.xml
+PRODUCT_COPY_FILES += device/qcom/bengal_32/powerhint.xml:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint.xml
 
 # Vibrator
 PRODUCT_PACKAGES += \
