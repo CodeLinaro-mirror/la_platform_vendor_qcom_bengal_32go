@@ -5,7 +5,7 @@
 
 TARGET_BOARD_PLATFORM := bengal
 TARGET_BOOTLOADER_BOARD_NAME := msmnile # temporary until Bengal is supported by ABL
-TARGET_BOARD_SUFFIX := _32
+TARGET_BOARD_SUFFIX := _32go
 
 TARGET_ARCH := arm
 TARGET_ARCH_VARIANT := armv8-2a
@@ -18,7 +18,7 @@ TARGET_USES_UEFI := true
 TARGET_NO_KERNEL := false
 
 BOARD_PRESIL_BUILD := true
--include $(QCPATH)/common/bengal_32/BoardConfigVendor.mk
+-include $(QCPATH)/common/bengal_32go/BoardConfigVendor.mk
 
 USE_OPENGL_RENDERER := true
 
@@ -58,9 +58,9 @@ endif
 BOARD_USES_METADATA_PARTITION := true
 
 ifeq ($(ENABLE_AB), true)
-    TARGET_RECOVERY_FSTAB := device/qcom/bengal_32/recovery_AB_variant.fstab
+    TARGET_RECOVERY_FSTAB := device/qcom/bengal_32go/recovery_AB_variant.fstab
 else
-    TARGET_RECOVERY_FSTAB := device/qcom/bengal_32/recovery_non-AB_variant.fstab
+    TARGET_RECOVERY_FSTAB := device/qcom/bengal_32go/recovery_non-AB_variant.fstab
 endif
 
 #Enable compilation of oem-extensions to recovery

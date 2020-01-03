@@ -37,7 +37,7 @@ TARGET_DISABLE_PERF_OPTIMIATIONS := false
 
 TARGET_ENABLE_QC_AV_ENHANCEMENTS := true
 
-$(call inherit-product, device/qcom/qssi_32/common.mk)
+$(call inherit-product, device/qcom/qssi_32go/common.mk)
 # Temporary bring-up config <--
 
 $(call inherit-product, frameworks/native/build/phone-xhdpi-2048-dalvik-heap.mk)
@@ -53,8 +53,8 @@ PRODUCT_PROPERTY_OVERRIDES  += \
      dalvik.vm.heapminfree=512k \
      dalvik.vm.heapmaxfree=8m
 # Target naming
-PRODUCT_NAME := bengal_32
-PRODUCT_DEVICE := bengal_32
+PRODUCT_NAME := bengal_32go
+PRODUCT_DEVICE := bengal_32go
 PRODUCT_BRAND := qti
 PRODUCT_MODEL := Bengal for arm
 
@@ -169,9 +169,9 @@ PRODUCT_HOST_PACKAGES += \
 # Boot control HAL test app
 PRODUCT_PACKAGES_DEBUG += bootctl
 endif
-DEVICE_FRAMEWORK_MANIFEST_FILE := device/qcom/bengal_32/framework_manifest.xml
+DEVICE_FRAMEWORK_MANIFEST_FILE := device/qcom/bengal_32go/framework_manifest.xml
 
-DEVICE_MANIFEST_FILE := device/qcom/bengal_32/manifest.xml
+DEVICE_MANIFEST_FILE := device/qcom/bengal_32go/manifest.xml
 DEVICE_MATRIX_FILE   := device/qcom/common/compatibility_matrix.xml
 
 # Kernel modules install path
@@ -187,7 +187,7 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.opengles.aep.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.opengles.aep.xml
 
 # Powerhint configuration file
-PRODUCT_COPY_FILES += device/qcom/bengal_32/powerhint.xml:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint.xml
+PRODUCT_COPY_FILES += device/qcom/bengal_32go/powerhint.xml:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint.xml
 
 # Vibrator
 PRODUCT_PACKAGES += \
