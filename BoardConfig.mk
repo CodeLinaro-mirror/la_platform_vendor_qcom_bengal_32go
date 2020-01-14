@@ -8,10 +8,10 @@ TARGET_BOOTLOADER_BOARD_NAME := msmnile # temporary until Bengal is supported by
 TARGET_BOARD_SUFFIX := _32go
 
 TARGET_ARCH := arm
-TARGET_ARCH_VARIANT := armv8-2a
+TARGET_ARCH_VARIANT := armv8-a
 TARGET_CPU_ABI := armeabi-v7a
 TARGET_CPU_ABI2 := armeabi
-TARGET_CPU_VARIANT := cortex-a75
+TARGET_CPU_VARIANT := cortex-a73
 
 TARGET_NO_BOOTLOADER := false
 TARGET_USES_UEFI := true
