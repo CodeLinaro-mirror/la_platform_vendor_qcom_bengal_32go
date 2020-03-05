@@ -25,6 +25,9 @@ BOARD_PRESIL_BUILD := true
 
 USE_OPENGL_RENDERER := true
 
+##############################Go configs###########################################
+MALLOC_SVELTE := true
+#########################End of Go configs########################################
 
 # Set Header version for bootimage
 BOARD_BOOTIMG_HEADER_VERSION := 1
@@ -147,14 +150,14 @@ TARGET_PD_SERVICE_ENABLED := true
 #Enable peripheral manager
 TARGET_PER_MGR_ENABLED := true
 
+# Enable dex pre-opt to speed up initial boot
 ifeq ($(HOST_OS),linux)
-    ifeq ($(WITH_DEXPREOPT),)
-      WITH_DEXPREOPT := true
-      WITH_DEXPREOPT_PIC := true
-      ifneq ($(TARGET_BUILD_VARIANT),user)
-        # Retain classes.dex in APK's for non-user builds
-        DEX_PREOPT_DEFAULT := nostripping
-      endif
+    ifeq ($(WITH_DEXPREOPT_BOOT_IMG_AND_SYSTEM_SERVER_ONLY),)
+        WITH_DEXPREOPT_BOOT_IMG_AND_SYSTEM_SERVER_ONLY := true
+        ifneq ($(TARGET_BUILD_VARIANT),user)
+            # Retain classes.dex in APK's for non-user builds
+            DEX_PREOPT_DEFAULT := nostripping
+        endif
     endif
 endif
 

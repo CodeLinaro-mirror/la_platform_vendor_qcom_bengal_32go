@@ -11,6 +11,28 @@ PRODUCT_SHIPPING_API_LEVEL ?= 29
 # Temporary bring-up config -->
 ALLOW_MISSING_DEPENDENCIES := true
 
+##############################Go configs###########################################
+#Go variant flag
+TARGET_HAS_LOW_RAM := true
+
+# Enable DM file preopting to reduce first boot time
+PRODUCT_DEX_PREOPT_GENERATE_DM_FILES := true
+PRODUCT_DEX_PREOPT_DEFAULT_COMPILER_FILTER := verify
+
+DONT_UNCOMPRESS_PRIV_APPS_DEXS := true
+
+# Reduces GC frequency of foreground apps by 50%
+PRODUCT_PROPERTY_OVERRIDES += dalvik.vm.foreground-heap-growth-multiplier=2.0
+
+DEVICE_PACKAGE_OVERLAYS += device/qcom/bengal_32go/overlay-go
+
+PRODUCT_PACKAGES += \
+    android.hardware.cas@1.1-service-lazy
+
+$(call inherit-product, build/target/product/go_defaults.mk)
+$(call inherit-product-if-exists, frameworks/base/data/sounds/AudioPackageGo.mk)
+#########################End of Go configs########################################
+
 # For QSSI builds, we should skip building the system image. Instead we build the
 # "non-system" images (that we support).
 
@@ -107,9 +129,6 @@ PRODUCT_MODEL := Bengal for arm
 TARGET_USES_AOSP := false
 TARGET_USES_AOSP_FOR_AUDIO := false
 TARGET_USES_QCOM_BSP := false
-
-# RRO configuration
-TARGET_USES_RRO := true
 
 #Binder size property
 PRODUCT_PROPERTY_OVERRIDES += \
