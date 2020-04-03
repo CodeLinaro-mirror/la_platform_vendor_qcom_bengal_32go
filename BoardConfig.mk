@@ -51,7 +51,7 @@ AB_OTA_UPDATER := true
 AB_OTA_PARTITIONS ?= boot vendor
 else
 # Non-A/B section. Define cache and recovery partition variables.
-BOARD_CACHEIMAGE_PARTITION_SIZE := 200000000
+BOARD_CACHEIMAGE_PARTITION_SIZE := 115343360
 BOARD_CACHEIMAGE_FILE_SYSTEM_TYPE := ext4
 
 ifeq ($(BOARD_AVB_ENABLE), true)
@@ -88,7 +88,7 @@ else
         BOARD_SUPER_PARTITION_SIZE := 12884901888
         TARGET_RECOVERY_FSTAB := device/qcom/bengal_32go/recovery_AB_dynamic_partition.fstab
     else
-        BOARD_SUPER_PARTITION_SIZE := 6442450944
+        BOARD_SUPER_PARTITION_SIZE := 1610612736
         TARGET_RECOVERY_FSTAB := device/qcom/bengal_32go/recovery_non-AB_dynamic_partition.fstab
     endif
     ifeq ($(BOARD_KERNEL_SEPARATED_DTBO),true)
@@ -96,10 +96,10 @@ else
         BOARD_INCLUDE_RECOVERY_DTBO := true
     endif
     BOARD_SUPER_PARTITION_GROUPS := qti_dynamic_partitions
-    BOARD_QTI_DYNAMIC_PARTITIONS_SIZE := 6438256640
+    BOARD_QTI_DYNAMIC_PARTITIONS_SIZE := 1606418432
     BOARD_QTI_DYNAMIC_PARTITIONS_PARTITION_LIST := vendor
     BOARD_EXT4_SHARE_DUP_BLOCKS := true
-    BOARD_RECOVERYIMAGE_PARTITION_SIZE := 0x06000000
+    BOARD_RECOVERYIMAGE_PARTITION_SIZE := 0x03000000
 endif
 
 #Enable compilation of oem-extensions to recovery
