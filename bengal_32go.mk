@@ -30,6 +30,10 @@ PRODUCT_PROPERTY_OVERRIDES += dalvik.vm.foreground-heap-growth-multiplier=2.0
 
 DEVICE_PACKAGE_OVERLAYS += device/qcom/bengal_32go/overlay-go
 
+# Add Runtime Resource Overlay package
+PRODUCT_PACKAGES += \
+    FrameworksResTargetGo
+
 PRODUCT_PACKAGES += \
     android.hardware.cas@1.1-service-lazy
 
