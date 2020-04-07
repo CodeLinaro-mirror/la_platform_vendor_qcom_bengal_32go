@@ -53,6 +53,7 @@ apdp.mbn                /dev/block/bootdevice/by-name/apdp
 rpm.mbn                 /dev/block/bootdevice/by-name/rpm
 uefi_sec.mbn            /dev/block/bootdevice/by-name/uefisecapp
 logfs_ufs_8mb.bin       /dev/block/bootdevice/by-name/logfs
+featenabler.mbn         /dev/block/bootdevice/by-name/featenabler
 
 # filename + .bak       backup partition
 
