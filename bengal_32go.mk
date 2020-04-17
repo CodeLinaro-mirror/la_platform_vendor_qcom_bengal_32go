@@ -27,6 +27,8 @@ DONT_UNCOMPRESS_PRIV_APPS_DEXS := true
 
 # Reduces GC frequency of foreground apps by 50%
 PRODUCT_PROPERTY_OVERRIDES += dalvik.vm.foreground-heap-growth-multiplier=2.0
+# Disable per_app memcg
+PRODUCT_PROPERTY_OVERRIDES += ro.config.per_app_memcg=false
 
 DEVICE_PACKAGE_OVERLAYS += device/qcom/bengal_32go/overlay-go
 
