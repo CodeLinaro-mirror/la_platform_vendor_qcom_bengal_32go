@@ -39,9 +39,6 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     android.hardware.cas@1.1-service-lazy
 
-# Configstore is disabled for Android Go targets
-PRODUCT_PACKAGES += disable_configstore
-
 $(call inherit-product, build/target/product/go_defaults.mk)
 $(call inherit-product-if-exists, frameworks/base/data/sounds/AudioPackageGo.mk)
 #########################End of Go configs########################################
