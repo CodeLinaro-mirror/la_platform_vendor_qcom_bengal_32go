@@ -4,6 +4,7 @@ BOARD_AVB_ENABLE := true
 # Default A/B configuration
 ENABLE_AB ?= false
 
+
 # Enable Dynamic partition
 BOARD_DYNAMIC_PARTITION_ENABLE ?= true
 
@@ -37,7 +38,7 @@ PRODUCT_PACKAGES += \
     FrameworksResTargetGo
 
 PRODUCT_PACKAGES += \
-    android.hardware.cas@1.1-service-lazy
+    android.hardware.cas@1.2-service-lazy
 
 # Configstore is disabled for Android Go targets
 PRODUCT_PACKAGES += disable_configstore
@@ -62,17 +63,14 @@ PRODUCT_BUILD_USERDATA_IMAGE := true
 TARGET_SKIP_OTA_PACKAGE := true
 TARGET_SKIP_OTATOOLS_PACKAGE := true
 
-BUILD_BROKEN_PHONY_TARGETS := true
 BUILD_BROKEN_DUP_RULES := true
-TEMPORARY_DISABLE_PATH_RESTRICTIONS := true
-export TEMPORARY_DISABLE_PATH_RESTRICTIONS
 
 ifneq ($(strip $(BOARD_DYNAMIC_PARTITION_ENABLE)),true)
 # Enable chain partition for system, to facilitate system-only OTA in Treble.
 BOARD_AVB_SYSTEM_KEY_PATH := external/avb/test/data/testkey_rsa2048.pem
 BOARD_AVB_SYSTEM_ALGORITHM := SHA256_RSA2048
 BOARD_AVB_SYSTEM_ROLLBACK_INDEX := 0
-BOARD_AVB_SYSTEM_ROLLBACK_INDEX_LOCATION := 1
+BOARD_AVB_SYSTEM_ROLLBACK_INDEX_LOCATION := 2
 else
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
 PRODUCT_PACKAGES += fastbootd
@@ -117,8 +115,7 @@ TARGET_ENABLE_QC_AV_ENHANCEMENTS := true
 # privapp-permissions whitelisting (To Fix CTS :privappPermissionsMustBeEnforced)
 PRODUCT_PROPERTY_OVERRIDES += ro.control_privapp_permissions=enforce
 
-$(call inherit-product, device/qcom/qssi_32go/common.mk)
-# Temporary bring-up config <--
+$(call inherit-product, device/qcom/vendor-common/common.mk)
 
 $(call inherit-product, frameworks/native/build/phone-xhdpi-2048-dalvik-heap.mk)
 
@@ -192,12 +189,6 @@ PRODUCT_HOST_PACKAGES += \
 # Boot control HAL test app
 PRODUCT_PACKAGES_DEBUG += bootctl
 
-PRODUCT_STATIC_BOOT_CONTROL_HAL := \
-  bootctrl.bengal \
-  librecovery_updater_msm \
-  libz \
-  libcutils
-
 PRODUCT_PACKAGES += \
   update_engine_sideload
 
@@ -252,11 +243,6 @@ TARGET_MOUNT_POINTS_SYMLINKS := false
 
 PRODUCT_BOOT_JARS += telephony-ext
 PRODUCT_PACKAGES += telephony-ext
-
-#servicetracker HAL
-PRODUCT_PACKAGES += \
-    vendor.qti.hardware.servicetracker@1.1-impl \
-    vendor.qti.hardware.servicetracker@1.1-service
 
 PRODUCT_BOOT_JARS += tcmiface
 

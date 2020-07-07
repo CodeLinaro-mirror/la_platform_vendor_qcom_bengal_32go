@@ -88,7 +88,7 @@ else
         BOARD_SUPER_PARTITION_SIZE := 12884901888
         TARGET_RECOVERY_FSTAB := device/qcom/bengal_32go/recovery_AB_dynamic_partition.fstab
     else
-        BOARD_SUPER_PARTITION_SIZE := 1610612736
+        BOARD_SUPER_PARTITION_SIZE := 4294967296
         TARGET_RECOVERY_FSTAB := device/qcom/bengal_32go/recovery_non-AB_dynamic_partition.fstab
     endif
     ifeq ($(BOARD_KERNEL_SEPARATED_DTBO),true)
@@ -96,7 +96,7 @@ else
         BOARD_INCLUDE_RECOVERY_DTBO := true
     endif
     BOARD_SUPER_PARTITION_GROUPS := qti_dynamic_partitions
-    BOARD_QTI_DYNAMIC_PARTITIONS_SIZE := 1606418432
+    BOARD_QTI_DYNAMIC_PARTITIONS_SIZE := 4290772992
     BOARD_QTI_DYNAMIC_PARTITIONS_PARTITION_LIST := vendor
     BOARD_EXT4_SHARE_DUP_BLOCKS := true
     BOARD_RECOVERYIMAGE_PARTITION_SIZE := 0x03000000
@@ -124,7 +124,7 @@ BOARD_VENDORIMAGE_FILE_SYSTEM_TYPE := ext4
 BOARD_FLASH_BLOCK_SIZE := 131072 # (BOARD_KERNEL_PAGESIZE * 64)
 
 TARGET_USES_ION := true
-TARGET_USES_NEW_ION_API :=true
+TARGET_USES_NEW_ION_API := true
 
 BOARD_KERNEL_CMDLINE := console=ttyMSM0,115200n8 earlycon=msm_geni_serial,0x4a90000 androidboot.hardware=qcom androidboot.console=ttyMSM0 androidboot.memcg=1 lpm_levels.sleep_disabled=1 video=vfb:640x400,bpp=32,memsize=3072000 msm_rtb.filter=0x237 service_locator.enable=1 swiotlb=2048 vmalloc=115M loop.max_part=7
 
@@ -174,9 +174,6 @@ ADD_RADIO_FILES := true
 # Enable sensor multi HAL
 USE_SENSOR_MULTI_HAL := true
 
-# Enable sensor Version V_2
-USE_SENSOR_HAL_VER := 2.0
-
 #################################################################################
 # This is the End of BoardConfig.mk file.
 # Now, Pickup other split Board.mk files:
@@ -187,7 +184,6 @@ USE_SENSOR_HAL_VER := 2.0
 #################################################################################
 
 BUILD_BROKEN_DUP_RULES := true
-BUILD_BROKEN_PHONY_TARGETS := true
 TARGET_USES_64_BIT_BINDER := true
 
 # Enable QG user space
@@ -199,3 +195,14 @@ PMIC_QG_SUPPORT := true
 ifeq ($(strip $(BOARD_HAS_QCOM_WLAN)),true)
 include device/qcom/wlan/bengal/BoardConfigWlan.mk
 endif
+
+BUILD_BROKEN_NINJA_USES_ENV_VARS := SDCLANG_AE_CONFIG SDCLANG_CONFIG SDCLANG_SA_ENABLED
+BUILD_BROKEN_NINJA_USES_ENV_VARS += TEMPORARY_DISABLE_PATH_RESTRICTIONS
+BUILD_BROKEN_NINJA_USES_ENV_VARS += RTIC_MPGEN
+BUILD_BROKEN_PREBUILT_ELF_FILES := true
+BUILD_BROKEN_USES_BUILD_HOST_SHARED_LIBRARY := true
+BUILD_BROKEN_USES_BUILD_HOST_STATIC_LIBRARY := true
+BUILD_BROKEN_USES_BUILD_HOST_EXECUTABLE := true
+BUILD_BROKEN_USES_BUILD_COPY_HEADERS := true
+
+include device/qcom/sepolicy_vndr/SEPolicy.mk
