@@ -8,7 +8,7 @@ ifeq ($(SHIPPING_API_LEVEL),29)
 endif
 
 TARGET_BOARD_PLATFORM := bengal
-TARGET_BOOTLOADER_BOARD_NAME := msmnile # temporary until Bengal is supported by ABL
+TARGET_BOOTLOADER_BOARD_NAME := bengal
 TARGET_BOARD_SUFFIX := _32go
 
 TARGET_ARCH := arm
