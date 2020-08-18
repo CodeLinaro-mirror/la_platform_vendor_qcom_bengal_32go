@@ -44,4 +44,7 @@
      Z
    </string>
    <bool name="config_fillMainBuiltInDisplayCutout">true</bool>
+
+   <!--WPA3 sap mode is supported on this device -->
+   <bool name="config_wifi_wap3_sap_mode_enabled">true</bool>
 </resources>
