@@ -259,7 +259,7 @@ PRODUCT_PACKAGES += init.qti.dcvs.sh
 #----------------------------------------------------------------------
 # wlan specific
 #----------------------------------------------------------------------
-include device/qcom/wlan/bengal/wlan.mk
+include device/qcom/wlan/bengal_32go/wlan.mk
 
 ###################################################################################
 # This is the End of target.mk file.
