@@ -251,8 +251,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
     camera.disable_zsl_mode=1
 
 PRODUCT_PROPERTY_OVERRIDES += \
-ro.crypto.volume.filenames_mode = "aes-256-cts" \
-ro.crypto.allow_encrypt_override = true
+ro.crypto.volume.filenames_mode = "aes-256-cts"
 
 PRODUCT_PACKAGES += init.qti.dcvs.sh
 
