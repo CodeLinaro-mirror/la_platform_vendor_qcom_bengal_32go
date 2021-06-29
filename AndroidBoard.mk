@@ -29,7 +29,11 @@ endif
 # Compile Linux Kernel
 #----------------------------------------------------------------------
 ifeq ($(KERNEL_DEFCONFIG),)
-     KERNEL_DEFCONFIG := vendor/bengal_defconfig
+     ifeq ($(TARGET_BUILD_VARIANT),user)
+          KERNEL_DEFCONFIG := vendor/bengal-perf_defconfig
+     else
+          KERNEL_DEFCONFIG := vendor/bengal_defconfig
+     endif
 endif
 include device/qcom/kernelscripts/kernel_definitions.mk
 
