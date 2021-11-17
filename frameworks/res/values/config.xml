@@ -44,4 +44,6 @@
      Z
    </string>
    <bool name="config_fillMainBuiltInDisplayCutout">true</bool>
+   <dimen name="rounded_corner_radius">20dp</dimen>
+   <dimen name="rounded_corner_content_padding">0dp</dimen>
 </resources>
