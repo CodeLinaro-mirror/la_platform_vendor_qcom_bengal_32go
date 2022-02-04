@@ -44,6 +44,8 @@ PRODUCT_PACKAGES += \
 # Configstore is disabled for Android Go targets
 PRODUCT_PACKAGES += disable_configstore
 
+PRODUCT_PACKAGES += libstagefright_omx_ext.vendor
+
 $(call inherit-product, build/target/product/go_defaults.mk)
 $(call inherit-product-if-exists, frameworks/base/data/sounds/AudioPackageGo.mk)
 #########################End of Go configs########################################
