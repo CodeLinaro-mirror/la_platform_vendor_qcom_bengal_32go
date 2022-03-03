@@ -83,7 +83,11 @@ on boot
     setprop vendor.usb.controller 4e00000.dwc3
 
 #Load WLAN driver
+    insmod /vendor/lib/modules/wlan_cnss_core_usb.ko
     insmod /vendor/lib/modules/qca_cld3_wlan.ko
+    chmod 0666 /dev/ks_usb_bridge
+    exec u:r:shell:s0 system system -- /vendor/bin/ks -p /dev/ks_usb_bridge -s 21:/vendor/firmware_mnt/image/amss.bin -v 10
+#wait additional 2 seconds for USB FW load
 
 on boot && property:persist.vendor.usb.controller.default=*
     setprop vendor.usb.controller ${persist.vendor.usb.controller.default}
