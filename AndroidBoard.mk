@@ -109,6 +109,17 @@ LOCAL_SDK_VERSION := current
 
 include $(BUILD_RRO_PACKAGE)
 
+include $(CLEAR_VARS)
+
+LOCAL_VENDOR_MODULE := true
+LOCAL_CERTIFICATE := platform
+LOCAL_MANIFEST_FILE := overlay-go/Wifi/AndroidManifest.xml
+LOCAL_RESOURCE_DIR := $(LOCAL_PATH)/overlay-go/Wifi/res
+LOCAL_PACKAGE_NAME := WifiResGoTarget
+LOCAL_SDK_VERSION := current
+
+include $(BUILD_RRO_PACKAGE)
+
 include device/qcom/vendor-common/MergeConfig.mk
 
 #----------------------------------------------------------------------
