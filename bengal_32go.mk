@@ -47,6 +47,9 @@ PRODUCT_PACKAGES += disable_configstore
 
 PRODUCT_PACKAGES += libstagefright_omx_ext.vendor
 
+PRODUCT_COPY_FILES += \
+    device/qcom/bengal_32go/data/etc/go_managed_users_hardware.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/go_managed_users_hardware.xml
+
 $(call inherit-product, build/target/product/go_defaults.mk)
 $(call inherit-product-if-exists, frameworks/base/data/sounds/AudioPackageGo.mk)
 #########################End of Go configs########################################
@@ -140,6 +143,7 @@ PRODUCT_PROPERTY_OVERRIDES  += \
      dalvik.vm.heaptargetutilization=0.75 \
      dalvik.vm.heapminfree=512k \
      dalvik.vm.heapmaxfree=8m
+
 # Target naming
 PRODUCT_NAME := bengal_32go
 PRODUCT_DEVICE := bengal_32go
