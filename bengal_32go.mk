@@ -258,6 +258,9 @@ PRODUCT_PROPERTY_OVERRIDES += \
 PRODUCT_PROPERTY_OVERRIDES += \
 ro.crypto.volume.filenames_mode = "aes-256-cts"
 
+# Property to add default ringtone
+PRODUCT_PROPERTY_OVERRIDES += ro.config.ringtone=Ring_Synth_04.ogg
+
 PRODUCT_PACKAGES += init.qti.dcvs.sh
 
 #----------------------------------------------------------------------
