@@ -144,12 +144,11 @@ PRODUCT_SUPPORTS_VERITY := false
 ###########
 PRODUCT_PROPERTY_OVERRIDES  += \
      dalvik.vm.heapstartsize=8m \
-     dalvik.vm.heapsize=256m \
+     dalvik.vm.heapsize=128m \
      dalvik.vm.heapgrowthlimit=128m \
-     dalvik.vm.heaptargetutilization=0.75 \
+     dalvik.vm.heaptargetutilization=0.85 \
      dalvik.vm.heapminfree=512k \
-     dalvik.vm.heapmaxfree=8m
-
+     dalvik.vm.heapmaxfree=4m
 # Target naming
 PRODUCT_NAME := bengal_32go
 PRODUCT_DEVICE := bengal_32go
