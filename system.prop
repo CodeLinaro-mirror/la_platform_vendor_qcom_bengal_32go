@@ -132,7 +132,7 @@ persist.data.df.iwlan_mux=9
 persist.data.df.dev_name=rmnet_usb0
 
 #property to enable user to access Google WFD settings
-persist.debug.wfd.enable=1
+persist.debug.wfd.enable=0
 debug.sf.enable_hwc_vds=1
 ##property to choose between virtual/external wfd display
 persist.sys.wfd.virtual=0
@@ -188,3 +188,5 @@ vendor.camera.aux.packagelist=org.codeaurora.snapcam
 ro.vendor.qti.sys.fw.bg_apps_limit=4
 vendor.iop.enable_uxe=0
 vendor.perf.iop_v3.enable=false
+persist.rcs.supported=0
+vendor.perf.workloadclassifier.enable=false
